@@ -940,7 +940,7 @@ function draw(){const el=ROOT,ph=el.querySelector('.ph'),st=ph?ph.scrollTop:0,ke
  if(_keepInputs){for(const id in saved){const i=el.querySelector('#'+CSS.escape(id));if(i&&i.value!==saved[id])i.value=saved[id]}if(foc){const i=el.querySelector('#'+CSS.escape(foc.id));if(i){i.focus();try{i.setSelectionRange(foc.s,foc.e)}catch(e){}}}}
  toastMsg={};save();el.querySelectorAll('.hmsgs').forEach(m=>m.scrollTop=m.scrollHeight);try{mountMaps()}catch(e){console.warn(e)}
  const car=document.getElementById('car');if(car)car.onscroll=()=>{const i=Math.round(car.scrollLeft/(car.firstElementChild.offsetWidth+12));car.nextElementSibling.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',i==j))}}
-const remoteDraw=()=>{_keepInputs=true;try{draw()}finally{_keepInputs=false}};
+let _rg=0;setInterval(()=>{if(!window.AndroidBridge||!AndroidBridge.ring)return;const r=V.a.ring;if(r&&!_rg){_rg=1;const t=S.tickets.find(x=>x.id==r.id)||{};try{AndroidBridge.ring(r.sos?'🚨 SOS · Cliko':'📞 Cliko support call','A '+(t.from=='w'?'partner':'customer')+' needs help · tap to answer')}catch(e){}}else if(!r&&_rg){_rg=0;try{AndroidBridge.stopRing()}catch(e){}}},700);const remoteDraw=()=>{_keepInputs=true;try{draw()}finally{_keepInputs=false}};
 let CUR=document;const G=id=>CUR.querySelector('#'+CSS.escape(id));
 const B_=id=>S.bookings.find(b=>b.id===id);
 const NAVA=['ringok','hopen','hclose','hnew','tko','tkx','gosup','tab','cat','home','cart','acat','place','logout','au_google','au_reg','au_pin','gf','pf','bf'];
